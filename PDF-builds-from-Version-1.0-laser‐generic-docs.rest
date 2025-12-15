@@ -30,7 +30,7 @@ You can **build the full PDF docs in one step** using the hosted image:
 
 That’s it.
 
-No local dependencies. No setup. It:
+No local dependencies (except Docker!). No setup. It:
 
 - Runs the ``update_index_rst.py`` script to regenerate ``sphinx/index.rst``
 - Converts all ``docs/**/*.md`` into ``.rst``
