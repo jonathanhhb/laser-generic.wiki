@@ -15,10 +15,8 @@ Known Limitations
 -----------------
 
 - Relies on **Sphinx**, while the public site uses **MkDocs** — two systems in parallel.
-- The Sphinx TOC (``sphinx/index.rst``) must be updated manually or via script.
 - Markdown links that span multiple files may break (e.g., ``contributing.md`` isn’t included unless explicitly referenced).
 - Certain submodules (like ``SIR.py``) must be manually hidden from AutoAPI.
-- The final PDF still lacks things like notebook rendering or full cross-references.
 
 Current Reality
 ===============
