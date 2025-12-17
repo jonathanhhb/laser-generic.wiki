@@ -25,6 +25,10 @@ You can **build the full PDF docs in one step** using the hosted image:
 
 .. code-block:: bash
 
+   git clone https://github.com/laser-base/laser-generic.git
+
+   cd laser-generic
+
    docker run --rm -v "$(pwd)":/docs -w /docs/sphinx \
      idm-docker-staging.packages.idmod.org/laser/laser-docs:latest latexpdf
 
