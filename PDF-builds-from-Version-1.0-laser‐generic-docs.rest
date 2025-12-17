@@ -117,13 +117,24 @@ The final output will be:
 
 You can open it, inspect it, and upload it to internal tools like **CustomGPT** or share with collaborators.
 
-Tips
-====
+Design Notes
+============
 
-- To debug formatting errors, open ``.rst`` files in ``sphinx/source/converted/`` directly.
-- If a Markdown file isn't appearing, check that it’s:
-  
-  - Not excluded (``reference/``, ``tutorials/``)
-  - Listed in ``docs/`` and ends in ``.md``
+- We now copy the .ipynb files (notebooks) and build them (unexecuted) using the myst_nb module.
 
-- If AutoAPI is indexing unwanted submodules, hide them in ``conf.py`` using ``autoapi_ignore``.
+- We use a PDF build since it's the "easiest" way to have a portable uploading doc file. Other ways of getting this (html builds, mkdocs only builds) have been tried. Much time has been spent. Happy to revisit but this current approach was essentially "the only one that worked".
+
+Known Issues
+============
+
+- The API Reference section of this build covers laser.generic only, not laser.core. This is partly a result of the fact we couldn't get both to work, given the move to top-level shared namespace. But it's also fine because JENNER currently is bootstrapped with the laser-core doc PDF which has the entire laser-core API reference.
+
+- Whether or not there is a TOC at the beginning of the file PDF seems like a coin toss. I haven't investigate that at all.
+
+- As of this writing, there are are #H1 sections in the notebooks (like "Sanity Checks") which become their own new chapters. Mandy will be fixing this.
+
+- For those who care, there are 100s of pages of warnings in the PDF build. I don't think it's ever not been the case with the PDF build.
+
+- There seems to be a slight difference in the length of the PDF (number of pages) when the build is run on Mac vs Linux. Not sure if this means anything.
+
+- The latest scripts are currently in a branch in PR 149, not in main. Will remove this line when that changes.
